@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>传媒映画在线看 | 映界传媒 · 官方影像平台</title>
+  <meta name="description" content="传媒映画在线看，映界传媒官方影像平台，汇聚纪录、微电影、品牌短片与专题影像，随时在线看优质传媒映画作品与幕后故事。">
+  <meta name="keywords" content="传媒映画在线看,传媒映画,在线看,映界传媒,影像平台,微电影,纪录片">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="传媒映画在线看 - 映界传媒官方影像平台">
+  <meta property="og:description" content="在映界传媒在线看精选传媒映画，纪录、微电影、品牌短片与幕后专题一站浏览。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root{
+      --brand:#1f4fd6;
+      --brand-2:#3f7cff;
+      --brand-deep:#12307f;
+      --accent:#ff6a3d;
+      --ink:#16203a;
+      --ink-soft:#4a5570;
+      --line:#dfe4f0;
+      --bg:#f6f8fd;
+      --card:#ffffff;
+      --mint:#e6eefc;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(24,44,100,.10);
+      --shadow-hover:0 18px 44px rgba(24,44,100,.18);
+      --maxw:1160px;
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.75;
+      -webkit-font-smoothing:antialiased;
+      font-size:16px;
+    }
+    img{max-width:100%;height:auto;display:block;}
+    a{color:var(--brand);text-decoration:none;}
+    a:hover,a:focus-visible{text-decoration:underline;}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+    h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;}
+    h1{font-size:clamp(1.7rem,4.6vw,2.9rem);letter-spacing:.5px;}
+    h2{font-size:clamp(1.35rem,3vw,2rem);}
+    h3{font-size:clamp(1.08rem,2vw,1.3rem);}
+    p{margin:0 0 1em;}
+    .wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto;}
+
+    /* 顶栏 */
+    .topbar{
+      background:linear-gradient(100deg,var(--brand-deep),var(--brand) 55%,var(--brand-2));
+      color:#eaf0ff;
+      font-size:.82rem;
+      padding:.45rem 0;
+    }
+    .topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+    .topbar span{opacity:.92;}
+
+    header.site{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .navbar{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;padding:.7rem 0;
+    }
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.16rem;color:var(--brand-deep);}
+    .logo-mark{
+      width:38px;height:38px;border-radius:11px;flex:none;
+      background:conic-gradient(from 210deg,var(--brand),var(--brand-2),var(--accent),var(--brand));
+      display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;
+      box-shadow:0 6px 16px rgba(31,79,214,.32);
+    }
+    .logo small{display:block;font-size:.66rem;font-weight:500;color:var(--ink-soft);letter-spacing:1.6px;}
+    nav.main ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;}
+    nav.main a{
+      display:block;padding:.5rem .78rem;border-radius:9px;
+      color:var(--ink-soft);font-size:.94rem;font-weight:500;
+      transition:background .2s,color .2s;text-decoration:none;
+    }
+    nav.main a:hover,nav.main a:focus-visible{background:var(--mint);color:var(--brand-deep);text-decoration:none;}
+    .nav-actions{display:flex;align-items:center;gap:.55rem;}
+    .btn{
+      border:0;cursor:pointer;font:inherit;font-weight:600;
+      border-radius:10px;padding:.56rem 1.05rem;font-size:.9rem;
+      transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+      display:inline-flex;align-items:center;gap:.4rem;
+    }
+    .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,79,214,.28);}
+    .btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);}
+    .btn-ghost{background:var(--mint);color:var(--brand-deep);}
+    .btn-ghost:hover{background:#d7e3fb;}
+    .menu-toggle{
+      display:none;background:none;border:1px solid var(--line);border-radius:10px;
+      padding:.45rem .6rem;cursor:pointer;font-size:1.1rem;color:var(--brand-deep);
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;overflow:hidden;
+      background:
+        radial-gradient(900px 420px at 88% -10%,rgba(63,124,255,.24),transparent 62%),
+        radial-gradient(700px 380px at 8% 108%,rgba(255,106,61,.16),transparent 60%),
+        linear-gradient(160deg,#f9fbff,#eef3fe 65%,#e7eefc);
+      padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.2rem,5vw,3.6rem);
+    }
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:#fff;border:1px solid #d5e0fa;color:var(--brand-deep);
+      border-radius:999px;padding:.3rem .85rem;font-size:.8rem;font-weight:600;
+      box-shadow:0 4px 14px rgba(31,79,214,.10);margin-bottom:1rem;
+    }
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;}
+    .hero h1{margin-bottom:.5em;}
+    .hero h1 em{
+      font-style:normal;
+      background:linear-gradient(94deg,var(--brand),var(--brand-2) 60%,var(--accent));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero-lead{font-size:clamp(1rem,1.8vw,1.13rem);color:var(--ink-soft);max-width:34em;}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 .9rem;}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.5rem;}
+    .hero-stats div strong{display:block;font-size:1.45rem;color:var(--brand-deep);line-height:1.2;}
+    .hero-stats div span{font-size:.82rem;color:var(--ink-soft);}
+    .hero-visual{position:relative;}
+    .hero-visual img{
+      border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%;
+    }
+    .hero-badge{
+      position:absolute;bottom:-16px;left:-12px;background:#fff;border-radius:14px;
+      padding:.7rem .95rem;box-shadow:var(--shadow);display:flex;gap:.6rem;align-items:center;
+      font-size:.82rem;font-weight:600;color:var(--brand-deep);
+    }
+    .hero-badge .dot{width:10px;height:10px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 4px rgba(43,182,115,.18);}
+
+    /* 通用 section */
+    section.block{padding:clamp(2.6rem,5.5vw,4.2rem) 0;}
+    .sec-head{max-width:44rem;margin-bottom:clamp(1.4rem,3vw,2.2rem);}
+    .sec-head .kicker{
+      color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;
+      display:block;margin-bottom:.4rem;
+    }
+    .sec-head p{color:var(--ink-soft);margin:0;}
+    .grid{display:grid;gap:1.2rem;}
+    .grid-3{grid-template-columns:repeat(3,1fr);}
+    .grid-2{grid-template-columns:repeat(2,1fr);}
+
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:1.35rem;box-shadow:0 2px 8px rgba(24,44,100,.04);
+      transition:transform .22s,box-shadow .22s,border-color .22s;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c9d7f8;}
+    .card h3{margin-bottom:.35em;}
+    .card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:.6em;}
+    .card .tagline{font-size:.78rem;color:var(--brand);font-weight:700;letter-spacing:1px;}
+
+    .feature-card{display:flex;flex-direction:column;gap:.9rem;padding:0;overflow:hidden;}
+    .feature-card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .4s;}
+    .feature-card:hover img{transform:scale(1.04);}
+    .feature-card .body{padding:0 1.25rem 1.25rem;}
+    .feature-card .body h3{font-size:1.08rem;margin-bottom:.3em;}
+
+    /* 分类筛选 */
+    .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
+    .chip{
+      border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+      padding:.42rem .95rem;border-radius:999px;font-size:.86rem;font-weight:600;cursor:pointer;
+      transition:all .18s;font-family:inherit;
+    }
+    .chip:hover{border-color:var(--brand-2);color:var(--brand-deep);}
+    .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,79,214,.26);}
+    .search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+    .search-row input{
+      flex:1 1 240px;min-width:0;padding:.65rem .95rem;border:1px solid var(--line);
+      border-radius:10px;font:inherit;font-size:.94rem;background:#fff;color:var(--ink);
+    }
+    .search-row input:focus{border-color:var(--brand-2);}
+    .result-note{font-size:.84rem;color:var(--ink-soft);margin:-.4rem 0 1.1rem;min-height:1.4em;}
+    .no-result{
+      display:none;padding:1.4rem;border:1px dashed #c3d1f2;border-radius:var(--radius);
+      text-align:center;color:var(--ink-soft);background:#f2f6ff;
+    }
+    .no-result.show{display:block;}
+
+    /* 作品卡片底部操作 */
+    .card-foot{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--line);}
+    .mini{
+      border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+      border-radius:999px;padding:.32rem .72rem;font-size:.8rem;font-weight:600;cursor:pointer;
+      display:inline-flex;align-items:center;gap:.32rem;transition:all .16s;font-family:inherit;
+    }
+    .mini:hover{border-color:var(--brand-2);color:var(--brand-deep);}
+    .mini.liked{background:#fff0eb;border-color:#ffb9a1;color:#c93f14;}
+    .mini.saved{background:#e8f7ef;border-color:#9eddba;color:#117a4a;}
+    .mini .num{font-variant-numeric:tabular-nums;}
+
+    /* 品牌理念 / 数据 */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+    .split img{border-radius:18px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover;width:100%;}
+    .pill-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.65rem;}
+    .pill-list li{display:flex;gap:.65rem;align-items:flex-start;font-size:.95rem;color:var(--ink-soft);}
+    .pill-list li::before{
+      content:"✓";flex:none;width:22px;height:22px;border-radius:50%;
+      background:var(--mint);color:var(--brand);display:grid;place-items:center;font-size:.78rem;font-weight:800;margin-top:.15rem;
+    }
+    .stat-band{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+      background:linear-gradient(120deg,var(--brand-deep),var(--brand));
+      border-radius:20px;padding:clamp(1.4rem,3.5vw,2.2rem);color:#eaf0ff;margin-top:2rem;
+    }
+    .stat-band div{text-align:center;}
+    .stat-band strong{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);color:#fff;line-height:1.2;}
+    .stat-band span{font-size:.82rem;opacity:.86;}
+
+    /* 时间线 */
+    .timeline{list-style:none;margin:0;padding:0;position:relative;}
+    .timeline::before{
+      content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+      background:linear-gradient(var(--brand-2),#c3d1f2);border-radius:2px;
+    }
+    .timeline li{position:relative;padding:0 0 1.5rem 2.4rem;}
+    .timeline li::before{
+      content:"";position:absolute;left:4px;top:.5rem;width:16px;height:16px;border-radius:50%;
+      background:#fff;border:3px solid var(--brand-2);box-shadow:0 0 0 4px rgba(63,124,255,.14);
+    }
+    .timeline time{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:1px;}
+    .timeline h3{font-size:1.04rem;margin:.15em 0 .3em;}
+    .timeline p{font-size:.93rem;color:var(--ink-soft);margin:0;}
+
+    /* FAQ */
+    .faq{border-top:1px solid var(--line);}
+    .faq-item{border-bottom:1px solid var(--line);}
+    .faq-q{
+      width:100%;background:none;border:0;font:inherit;font-weight:600;color:var(--ink);
+      text-align:left;padding:1.05rem .2rem;display:flex;justify-content:space-between;gap:1rem;
+      cursor:pointer;font-size:1rem;transition:color .18s;
+    }
+    .faq-q:hover{color:var(--brand);}
+    .faq-q .icon{flex:none;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--brand-deep);
+      display:grid;place-items:center;font-size:1rem;line-height:1;transition:transform .25s;}
+    .faq-item.open .faq-q .icon{transform:rotate(45deg);background:var(--brand);color:#fff;}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;}
+    .faq-a p{padding:0 .2rem 1rem;color:var(--ink-soft);font-size:.94rem;margin:0;}
+
+    /* 互动条 */
+    .action-bar{
+      display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;
+      background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;
+    }
+    .action-bar .group{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;}
+
+    /* Toast */
+    .toast{
+      position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px);
+      background:var(--brand-deep);color:#fff;padding:.72rem 1.15rem;border-radius:11px;
+      font-size:.88rem;box-shadow:0 12px 30px rgba(18,48,127,.35);
+      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;max-width:88vw;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0);}
+
+    /* 弹窗 */
+    .modal{
+      position:fixed;inset:0;background:rgba(14,25,58,.55);z-index:300;
+      display:flex;align-items:center;justify-content:center;padding:1.2rem;
+      opacity:0;pointer-events:none;transition:opacity .22s;
+    }
+    .modal.show{opacity:1;pointer-events:auto;}
+    .modal-box{
+      background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.5rem;
+      box-shadow:0 24px 70px rgba(10,22,54,.35);transform:translateY(12px);transition:transform .22s;
+      max-height:88vh;overflow:auto;
+    }
+    .modal.show .modal-box{transform:translateY(0);}
+    .modal-box h3{margin-bottom:.4em;}
+    .modal-box p{color:var(--ink-soft);font-size:.93rem;}
+    .modal-close{
+      float:right;border:0;background:var(--mint);color:var(--brand-deep);
+      width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;font-weight:700;
+    }
+
+    /* 页脚 */
+    footer.site{
+      background:#0f1c3e;color:#b9c6e6;margin-top:3rem;
+      padding:clamp(2.4rem,5vw,3.6rem) 0 1.4rem;
+    }
+    footer .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.6rem;}
+    footer h4{color:#fff;font-size:.96rem;margin-bottom:.8em;}
+    footer p,footer li{font-size:.88rem;line-height:1.9;}
+    footer ul{list-style:none;padding:0;margin:0;}
+    footer a{color:#b9c6e6;}
+    footer a:hover{color:#fff;}
+    .foot-logo{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;font-size:1.08rem;margin-bottom:.7rem;}
+    .copyright{
+      border-top:1px solid rgba(255,255,255,.13);margin-top:2rem;padding-top:1.1rem;
+      font-size:.8rem;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;opacity:.8;
+    }
+
+    /* 回到顶部 */
+    .to-top{
+      position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+      background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.15rem;
+      box-shadow:0 10px 24px rgba(31,79,214,.35);display:grid;place-items:center;
+      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+    }
+    .to-top.show{opacity:1;pointer-events:auto;}
+    .to-top:hover{transform:translateY(-3px);}
+
+    /* 响应式 */
+    @media (max-width:1024px){
+      .hero-grid{grid-template-columns:1fr;}
+      .hero-visual{order:-1;}
+      .hero-visual img{aspect-ratio:16/9;}
+      .grid-3{grid-template-columns:repeat(2,1fr);}
+      .split{grid-template-columns:1fr;}
+      .stat-band{grid-template-columns:repeat(2,1fr);}
+      footer .fgrid{grid-template-columns:1fr 1fr;}
+    }
+    @media (max-width:768px){
+      nav.main{
+        display:none;position:absolute;left:0;right:0;top:100%;
+        background:#fff;border-bottom:1px solid var(--line);padding:.7rem 1.1rem 1rem;
+        box-shadow:0 18px 32px rgba(24,44,100,.12);
+      }
+      nav.main.open{display:block;}
+      nav.main ul{flex-direction:column;gap:.15rem;}
+      nav.main a{padding:.7rem .6rem;font-size:1rem;}
+      .menu-toggle{display:inline-block;}
+      .navbar{position:relative;}
+      .grid-2,.grid-3{grid-template-columns:1fr;}
+      .action-bar{flex-direction:column;align-items:stretch;}
+      .hero-badge{left:8px;bottom:-14px;font-size:.76rem;}
+      .hero-stats{gap:1rem 1.6rem;}
+      footer .fgrid{grid-template-columns:1fr;}
+      .nav-actions .btn-ghost{display:none;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>映界传媒 · 传媒映画在线看官方平台</span>
+    <span>影像更新 · 2026 年 12 月片单已上线</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="映界传媒首页">
+      <span class="logo-mark" aria-hidden="true">映</span>
+      <span>映界传媒<small>MEDIA PICTURES</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#library">映画片库</a></li>
+        <li><a href="#about">品牌理念</a></li>
+        <li><a href="#story">幕后故事</a></li>
+        <li><a href="#insight">影像观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="#library">开始观看</a>
+      <button class="btn btn-primary" id="subscribeBtn" type="button">订阅更新</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>传媒映画在线看 · 官方影像平台</span>
+        <h1><em>传媒映画在线看</em></h1>
+        <p class="hero-lead">映界传媒把镜头对准真实的生活与行业现场，以纪录、微电影、品牌短片与专题影像记录时代切面。打开浏览器，就能在线看精选传媒映画，从片头到幕后一次看完。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#library">浏览映画片库</a>
+          <a class="btn btn-ghost" href="#story">查看幕后故事</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>320+</strong><span>部上线影像</span></div>
+          <div><strong>1,800万</strong><span>累计在线观看</span></div>
+          <div><strong>26</strong><span>个合作机构</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1100&q=80" alt="传媒映画在线看平台首页展示的摄影棚拍摄现场与影像设备" width="1100" height="825" loading="eager">
+        <div class="hero-badge"><span class="dot" aria-hidden="true"></span>本周新片 6 部 · 在线看无需等待</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 片库：筛选 + 搜索 + 点赞收藏 -->
+  <section class="block" id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Library</span>
+        <h2>映画片库：按主题在线看传媒映画</h2>
+        <p>从城市纪录到品牌影像，从人物微电影到行业专题，传媒映画在线看的片单持续更新。你可以用标签筛选或直接搜索片名，找到想看的那一部。</p>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜索片名、导演或主题，例如「城市」「非遗」" aria-label="搜索传媒映画">
+        <button class="btn btn-ghost" type="button" id="clearBtn">清空</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="按分类筛选传媒映画">
+        <button class="chip active" data-cat="all" type="button">全部</button>
+        <button class="chip" data-cat="纪录" type="button">纪录</button>
+        <button class="chip" data-cat="微电影" type="button">微电影</button>
+        <button class="chip" data-cat="品牌" type="button">品牌短片</button>
+        <button class="chip" data-cat="专题" type="button">专题影像</button>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite">共 6 部影像可在线看。</p>
+
+      <div class="grid grid-3" id="cardGrid">
+
+        <article class="card feature-card" data-cat="纪录" data-title="城市醒来之前 城市纪录 陈屿">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="传媒映画《城市醒来之前》中清晨城市天际线航拍画面" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tagline">纪录 · 42 分钟</span>
+            <h3>城市醒来之前</h3>
+            <p>凌晨四点的清扫工、早餐铺与首班地铁，导演陈屿用长镜头记录一座城市苏醒的六十分钟，是传媒映画在线看片单中口碑最稳的一部纪录作品。</p>
+            <div class="card-foot">
+              <button class="mini like" type="button" aria-pressed="false">♥ 喜欢 <span class="num">128</span></button>
+              <button class="mini save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card feature-card" data-cat="微电影" data-title="第七次相遇 微电影 林可知">
+          <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80" alt="传媒映画《第七次相遇》微电影中的老街与人物背影" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tagline">微电影 · 18 分钟</span>
+            <h3>第七次相遇</h3>
+            <p>一家开了三十年的修表铺，与第七位回头客。林可知把日常拍成叙事，观众在传媒映画在线看这部微电影时，常被结尾的一分钟静默打动。</p>
+            <div class="card-foot">
+              <button class="mini like" type="button" aria-pressed="false">♥ 喜欢 <span class="num">96</span></button>
+              <button class="mini save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card feature-card" data-cat="品牌" data-title="一匹布的旅程 品牌短片 周朗">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="传媒映画品牌短片《一匹布的旅程》中的纺织布料特写" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tagline">品牌短片 · 9 分钟</span>
+            <h3>一匹布的旅程</h3>
+            <p>从棉田到成衣车间，摄制组跟拍 11 天，把一条产业链讲清楚。这类传媒映画既适合在线看，也常被用于行业内部培训与展厅循环播放。</p>
+            <div class="card-foot">
+              <button class="mini like" type="button" aria-pressed="false">♥ 喜欢 <span class="num">74</span></button>
+              <button class="mini save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card feature-card" data-cat="专题" data-title="非遗手记 竹编 专题影像 苏禾">
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80" alt="传媒映画专题影像《非遗手记：竹编》中的手工艺人编织工作台" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tagline">专题影像 · 27 分钟</span>
+            <h3>非遗手记：竹编</h3>
+            <p>苏禾团队在南方山村驻留十四天，完整记录一位竹编手艺人的一天。专题影像适合安静地在线看，也适合在课堂与展馆中作为素材使用。</p>
+            <div class="card-foot">
+              <button class="mini like" type="button" aria-pressed="false">♥ 喜欢 <span class="num">143</span></button>
+              <button class="mini save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card feature-card" data-cat="纪录" data-title="站台 铁路 纪录 何岸">
+          <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80" alt="传媒映画纪录《站台》中的铁路站台与列车进站画面" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tagline">纪录 · 35 分钟</span>
+            <h3>站台</h3>
+            <p>何岸选择在一座中型车站拍摄三个月，记录乘客的等待与重逢。影片没有旁白，靠环境声推进，是传媒映画在线看里少见的沉浸式纪录。</p>
+            <div class="card-foot">
+              <button class="mini like" type="button" aria-pressed="false">♥ 喜欢 <span class="num">88</span></button>
+              <button class="mini save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card feature-card" data-cat="品牌" data-title="海边的实验室 品牌短片 宋知微">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="传媒映画品牌短片《海边的实验室》中的海岸线与实验装置" loading="lazy" width="800" height="500">
+          <div class="body">
+            <span class="tagline">品牌短片 · 12 分钟</span>
+            <h3>海边的实验室</h3>
+            <p>宋知微把镜头交给一线科研人员，用一天的时间线串起一项环保材料的研发过程。短片上线后成为传媒映画在线看频道中转发量较高的一部。</p>
+            <div class="card-foot">
+              <button class="mini like" type="button" aria-pressed="false">♥ 喜欢 <span class="num">61</span></button>
+              <button class="mini save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="no-result" id="noResult">没有找到匹配的传媒映画，换个关键词试试，比如「城市」「非遗」「品牌」。</div>
+    </div>
+  </section>
+
+  <!-- 品牌理念 -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="kicker" style="color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:2px;">ABOUT</span>
+          <h2>把传媒映画做成可长期在线看的公共影像</h2>
+          <p>映界传媒成立于 2016 年，是一支以纪实影像为核心的制作团队。我们相信，传媒映画的价值不在于时长，而在于它能否把真实的人、真实的行业和真实的变化留在画面里。在线看只是入口，看完之后愿意多想一步，才是我们坚持更新片库的原因。</p>
+          <p>平台目前设有纪录、微电影、品牌短片与专题影像四条内容线，所有作品均标注拍摄年份、主创与时长，方便观众按需检索。我们不做夸张剪辑，也不做无意义的情绪放大，只把现场交给镜头。</p>
+          <ul class="pill-list">
+            <li>自有摄制组与后期团队，从策划到成片一体化完成</li>
+            <li>每部传媒映画上线前均经过事实核对与版权确认</li>
+            <li>支持移动端与桌面端在线看，弱网环境下自动降清晰度</li>
+            <li>与高校、文化机构、企业品牌保持长期内容合作</li>
+          </ul>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80" alt="映界传媒摄制团队在片场调试摄影机，准备拍摄传媒映画" loading="lazy" width="900" height="720">
+        </div>
+      </div>
+      <div class="stat-band" role="list">
+        <div role="listitem"><strong>10 年</strong><span>纪实影像制作经验</span></div>
+        <div role="listitem"><strong>320+</strong><span>上线传媒映画作品</span></div>
+        <div role="listitem"><strong>1,800万</strong><span>累计在线观看人次</span></div>
+        <div role="listitem"><strong>26</strong><span>长期合作机构</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 幕后故事 / 时间线 -->
+  <section class="block" id="story" style="background:#fff;border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Behind</span>
+        <h2>幕后故事：一部传媒映画是怎样完成的</h2>
+        <p>从选题到上线，一部十分钟的传媒映画往往需要两到三周的现场时间。我们把流程公开出来，让在线看的观众也能了解画面背后的工作。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>第 1 阶段</time>
+          <h3>选题与调研</h3>
+          <p>先与拍摄对象沟通，确认拍摄边界与可公开内容，再完成脚本大纲与分镜草案。多数传媒映画在这一步会推翻两到三版方案，确保叙事不空。</p>
+        </li>
+        <li>
+          <time>第 2 阶段</time>
+          <h3>现场拍摄</h3>
+          <p>采用双机位小团队作业，尽量不干扰现场。纪录类作品会预留足够的观察时间，品牌短片则更重视画面质感与信息密度。</p>
+        </li>
+        <li>
+          <time>第 3 阶段</time>
+          <h3>剪辑与声音</h3>
+          <p>剪辑师与导演共同完成粗剪、精剪，再由声音团队处理环境声与配乐。我们坚持不添加与画面无关的情绪音效，让在线看的体验更贴近现场。</p>
+        </li>
+        <li>
+          <time>第 4 阶段</time>
+          <h3>审核与上线</h3>
+          <p>成片经过事实核对、字幕校对与版权确认后上线片库，同步发布幕后花絮与主创手记，观众可在作品的详情页中继续延伸阅读。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 影像观察 -->
+  <section class="block" id="insight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Insight</span>
+        <h2>影像观察：关于传媒映画在线看的三点判断</h2>
+        <p>我们整理了近几年在制作与发行中的观察，帮助观众更清楚地理解传媒映画这种内容形态。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>时长不是门槛，信息密度才是</h3>
+          <p>很多观众以为纪录类传媒映画需要大段时间，其实真正决定观看完成率的是前 30 秒能否给出明确的信息锚点。我们在片头通常只保留一个场景、一句同期声，让人迅速进入。</p>
+        </article>
+        <article class="card">
+          <h3>在线看改变了片单的组织方式</h3>
+          <p>过去作品按播出时间排列，现在观众更习惯按主题检索。片库因此增加了标签、时长与主创维度，传媒映画在线看的入口也从单部作品扩展到系列合集。</p>
+        </article>
+        <article class="card">
+          <h3>品牌影像需要更克制的表达</h3>
+          <p>品牌短片最容易陷入自我表扬。我们的做法是把镜头交给一线员工与真实工序，让产品自己说话。这样做出的传媒映画传播周期更长，也更耐看。</p>
+        </article>
+        <article class="card">
+          <h3>专题影像的教育价值正在上升</h3>
+          <p>非遗、工艺与地方文化类专题影像，近两年被学校与展馆大量使用。我们为这类作品补充了时间轴与名词注释，方便在线看时暂停记录。</p>
+        </article>
+        <article class="card">
+          <h3>小团队也能拍出完成度高的作品</h3>
+          <p>设备成本下降后，三到五人的小组足以完成一部结构完整的传媒映画。关键在于前期调研是否扎实，以及剪辑阶段是否敢于舍去多余镜头。</p>
+        </article>
+        <article class="card">
+          <h3>观众反馈正在进入创作流程</h3>
+          <p>上线后的评论与弹幕线索，会整理成下一部作品的参考。我们不会为了迎合而改变选题，但会认真对待每一条关于节奏与字幕的具体建议。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动条 -->
+  <section class="block" id="engage" style="padding-top:0;">
+    <div class="wrap">
+      <div class="action-bar">
+        <div class="group">
+          <strong style="font-size:.95rem;">喜欢这个页面？</strong>
+          <button class="mini like" type="button" id="pageLike" aria-pressed="false">♥ 点赞 <span class="num" id="pageLikeNum">326</span></button>
+          <button class="mini save" type="button" id="pageSave" aria-pressed="false">☆ 收藏本站</button>
+        </div>
+        <div class="group">
+          <button class="mini copy" type="button" id="shareBtn">分享提示</button>
+          <button class="mini" type="button" id="authorBtn">主编信息</button>
+          <button class="mini" type="button" id="reportBtn">内容反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题</h2>
+        <p>关于传媒映画在线看与平台使用的常见疑问，整理如下。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">传媒映画在线看需要注册账号吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>浏览片库与观看公开作品无需注册。收藏、订阅更新等个性化功能需要登录，登录后可在多端同步你的收藏清单。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">片库多久更新一次？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通常每两周上线一部新片，专题影像按项目周期安排。重大选题会在首页与订阅邮件中提前预告，方便你安排在线看的时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">作品可以用于教学或展映吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>非商业的教学与公益展映可在提交申请后获得授权，商业用途需单独沟通。每部作品的详情页都标注了授权范围与联系方式。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何推荐选题或提交合作？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以通过页面底部的合作邮箱提交选题简介与拍摄对象的基本信息。我们会在五个工作日内回复是否进入初步沟通。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">移动端在线看支持哪些浏览器？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持主流移动浏览器的最新版本。若画面加载缓慢，页面会根据网络状况自动切换清晰度，也可手动选择标清模式。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="foot-logo"><span class="logo-mark" aria-hidden="true">映</span>映界传媒</div>
+        <p>传媒映画在线看官方平台。以纪实影像记录真实的人与行业，持续更新纪录、微电影、品牌短片与专题影像。</p>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#library">映画片库</a></li>
+          <li><a href="#story">幕后故事</a></li>
+          <li><a href="#insight">影像观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于平台</h4>
+        <ul>
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#engage">互动与反馈</a></li>
+          <li><a href="#top">返回首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与合作</h4>
+        <p>合作邮箱：hello@yingjie-media.example<br>工作时间：周一至周五 09:30–18:00<br>地址：城市影像产业园 B 座 7 层</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 映界传媒 · 传媒映画在线看</span>
+      <span>本页内容为品牌展示用途，作品信息以片库详情为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提示</h3>
+    <div id="modalBody"><p>内容加载中。</p></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  function openModal(title, html){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modal.classList.add('show');
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filters .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .feature-card'));
+  var searchInput = document.getElementById('searchInput');
+  var resultNote = document.getElementById('resultNote');
+  var noResult = document.getElementById('noResult');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.getAttribute('data-cat') === currentCat;
+      var text = (card.getAttribute('data-title') + ' ' + card.textContent).toLowerCase();
+      var qOk = q === '' || text.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.classList.toggle('show', visible === 0);
+    resultNote.textContent = '共 ' + visible + ' 部影像可在线看' + (q ? '，关键词：' + searchInput.value.trim() : '') + '。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    searchInput.value = '';
+    currentCat = 'all';
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-cat') === 'all'); });
+    applyFilter();
+    searchInput.focus();
+    showToast('已清空筛选条件');
+  });
+
+  /* 点赞 / 收藏 */
+  var pageLikeNum = document.getElementById('pageLikeNum');
+  document.getElementById('pageLike').addEventListener('click', function(){
+    var on = this.classList.toggle('liked');
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var n = parseInt(pageLikeNum.textContent, 10) || 0;
+    pageLikeNum.textContent = on ? n + 1 : Math.max(0, n - 1);
+    this.childNodes[0].nodeValue = on ? '♥ 已点赞 ' : '♥ 点赞 ';
+    showToast(on ? '感谢点赞，已记录你的喜好' : '已取消点赞');
+  });
+  document.getElementById('pageSave').addEventListener('click', function(){
+    var on = this.classList.toggle('saved');
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.textContent = on ? '★ 已收藏本站' : '☆ 收藏本站';
+    showToast(on ? '已收藏本站，可在个人中心查看' : '已取消收藏');
+  });
+
+  /* 卡片内点赞 / 收藏 / 复制 */
+  document.getElementById('cardGrid').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+
+    if(btn.classList.contains('like')){
+      var numEl = btn.querySelector('.num');
+      var on = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      numEl.textContent = on ? n + 1 : Math.max(0, n - 1);
+      btn.childNodes[0].nodeValue = on ? '♥ 已喜欢 ' : '♥ 喜欢 ';
+      showToast(on ? '已标记喜欢，同类作品会优先推荐' : '已取消喜欢');
+    }
+
+    if(btn.classList.contains('save')){
+      var s = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', s ? 'true' : 'false');
+      btn.textContent = s ? '★ 已收藏' : '☆ 收藏';
+      showToast(s ? '已加入收藏清单' : '已从收藏清单移除');
+    }
+
+    if(btn.classList.contains('copy')){
+      var title = btn.closest('.feature-card') ? btn.closest('.feature-card').querySelector('h3').textContent : '传媒映画在线看';
+      var link = location.origin + location.pathname + '#library';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('《' + title + '》链接已复制');
+        }).catch(function(){
+          showToast('链接：' + link);
+        });
+      }else{
+        showToast('链接：' + link);
+      }
+    }
+  });
+
+  /* 互动条按钮 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var link = location.origin + location.pathname;
+    if(navigator.share){
+      navigator.share({title:'传媒映画在线看', text:'映界传媒官方影像平台，精选传媒映画在线看。', url:link})
+        .then(function(){ showToast('分享成功，感谢推荐'); })
+        .catch(function(){ showToast('已取消分享'); });
+    }else{
+      showToast('分享提示：复制浏览器地址即可分享给朋友');
+    }
+  });
+
+  document.getElementById('authorBtn').addEventListener('click', function(){
+    openModal('主编信息', '<p><strong>主编：沈屿舟</strong></p><p>映界传媒内容主编，负责片库选题与终审，从事纪实影像编辑工作十年。腾讯微博时期开始做影像专栏，后转向纪录片制作与发行。负责本平台传媒映画在线看全部片单的内容把关。</p><p>联系方式：editor@yingjie-media.example</p>');
+  });
+
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('内容反馈', '<p>发现画面、字幕或作品信息有误？请通过下方邮箱告知具体片名与时间点，我们会在两个工作日内核实。</p><p>反馈邮箱：feedback@yingjie-media.example</p><p>我们重视每一条反馈，并会在片库更新记录中说明处理结果。</p>');
+  });
+
+  document.getElementById('subscribeBtn').addEventListener('click', function(){
+    openModal('订阅更新', '<p>订阅后，每部新的传媒映画上线时我们会发送一封简短邮件，包含片名、时长与一句话简介。</p><p>订阅邮箱：subscribe@yingjie-media.example</p><p>你也可以直接收藏本站页面，随时在线看最新片单。</p>');
+  });
+
+  /* FAQ 折叠 */
+  document.getElementById('faqList').addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentElement;
+    var ans = item.querySelector('.faq-a');
+    var isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('#faqList .faq-item.open').forEach(function(other){
+      other.classList.remove('open');
+      other.querySelector('.faq-a').style.maxHeight = '';
+      other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+
+    if(!isOpen){
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+      q.setAttribute('aria-expanded','true');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "映界传媒",
+  "alternateName": "传媒映画在线看",
+  "description": "映界传媒官方影像平台，提供纪录、微电影、品牌短片与专题影像的在线观看与幕后内容。",
+  "foundingDate": "2016",
+  "url": "https://www.yingjie-media.example/",
+  "email": "hello@yingjie-media.example",
+  "knowsAbout": ["传媒映画", "纪录片制作", "品牌短片", "专题影像", "在线看"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "name": "传媒映画在线看 | 映界传媒 · 官方影像平台",
+    "description": "传媒映画在线看，映界传媒官方影像平台，汇聚纪录、微电影、品牌短片与专题影像，随时在线看优质传媒映画作品与幕后故事。",
+    "inLanguage": "zh-CN"
+  }
+}
+</script>
+
+</body>
+</html>
